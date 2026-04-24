@@ -15,7 +15,6 @@ body{text-align:center;padding:60px 20px;font-family:-apple-system,BlinkMacSyste
 .btn-secondary{display:block;padding:12px 24px;background:#f0f0f0;color:#333;font-size:15px;text-decoration:none;border-radius:10px;cursor:pointer;border:none;width:100%;margin-top:12px;}
 .btn-secondary:active{opacity:.8;}
 .phone{color:#666;font-size:14px;margin-top:16px;}
-.current{color:#999;font-size:13px;margin-top:8px;}
 </style>
 </head>
 <body>
@@ -23,60 +22,44 @@ body{text-align:center;padding:60px 20px;font-family:-apple-system,BlinkMacSyste
 <div class="card">
   <div class="icon">🚗</div>
   <p class="tip">暂时离开，给您造成不便深表歉意，<br>可点击下方按钮致电挪车。</p>
-  <button class="btn" id="callBtn">请拨打 186****8888</button>
+  <button class="btn" id="callBtn">请拨打 168****8888</button>
   <button class="btn-secondary" id="changeBtn">更改挪车号码</button>
   <p class="phone">点击直接拨号</p>
-  <p class="current" id="currentNum">当前号码：186****8888</p>
 </div>
 
 <script>
 (function() {
-  var DEFAULT = '18666688888';
+  var DISPLAY = '16888888888';
+  var DISPLAY_MASK = '168****8888';
+  var DEFAULT_REAL = '18666688888';
   var KEY = 'nuoche_phone';
 
-  function mask(num) {
-    if (num.length !== 11) return num;
-    return num.slice(0, 3) + '****' + num.slice(7);
-  }
-
-  function getNum() {
+  function getReal() {
     var saved = localStorage.getItem(KEY);
-    return saved && /^1\d{10}$/.test(saved) ? saved : DEFAULT;
+    return saved && /^1\d{10}$/.test(saved) ? saved : DEFAULT_REAL;
   }
 
-  function setNum(num) {
+  function setReal(num) {
     localStorage.setItem(KEY, num);
   }
 
-  function updateUI() {
-    var num = getNum();
-    var masked = mask(num);
-    document.getElementById('callBtn').textContent = '请拨打 ' + masked;
-    document.getElementById('currentNum').textContent = '当前号码：' + masked;
-  }
-
   document.getElementById('callBtn').addEventListener('click', function() {
-    var num = getNum();
-    var masked = mask(num);
-    if (confirm('确认拨打 ' + masked + ' ？')) {
-      window.location.href = 'tel:' + num;
+    if (confirm('确认拨打 ' + DISPLAY_MASK + ' ？')) {
+      window.location.href = 'tel:' + getReal();
     }
   });
 
   document.getElementById('changeBtn').addEventListener('click', function() {
-    var input = prompt('请输入新的挪车手机号（11位）：', getNum());
+    var input = prompt('请输入新的挪车手机号（11位）：', getReal());
     if (input === null) return;
     input = input.trim().replace(/\D/g, '');
     if (!/^1\d{10}$/.test(input)) {
       alert('请输入正确的11位手机号');
       return;
     }
-    setNum(input);
-    updateUI();
-    alert('挪车号码已更新为 ' + mask(input));
+    setReal(input);
+    alert('挪车号码已更新');
   });
-
-  updateUI();
 })();
 </script>
 
